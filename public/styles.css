@@ -220,3 +220,39 @@ body {
 .site-footer a {
     color: var(--accent);
 }
+
+.crumbs {
+    margin: 24px 0 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.crumbs a {
+    color: var(--accent);
+}
+
+.visit {
+    margin: 10px 0 0;
+    font-size: 0.875rem;
+}
+
+.visit a {
+    color: var(--accent);
+}
+
+.visit-button {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: var(--text);
+    color: var(--bg);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+main h1 img {
+    width: 28px;
+    height: 28px;
+    margin-right: 8px;
+    vertical-align: -4px;
+}

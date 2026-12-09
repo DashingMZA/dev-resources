@@ -6,9 +6,31 @@ both served from one Worker. No build step, no database, no extra service.
 - Website: `public/` — plain HTML/CSS/JS, served as Workers Static Assets.
 - API + routing: `worker/index.ts` — serves `/api/*`, everything else falls
   through to the static site (with an SPA fallback to `index.html`).
+- Server-rendered pages: `worker/pages.ts` — resource detail pages,
+  category / topic / all-resources listings, sitemap and robots.
 - Data: `db/categories.json` and `db/resources.json` are bundled into the
   Worker at deploy time. They are auto-generated from `resources/*.ts`, so
   the site always serves whatever is committed on `main`.
+- Topics: `worker/topics.ts` — curated collections defined as filters over
+  the repo data (categories and/or keywords), with counts computed live.
+
+## Pages
+
+| Route | What it shows |
+| --- | --- |
+| `/` | Searchable homepage (SPA) |
+| `/resource/<slug>` | Detail page: description, visit link, categories, keywords, related resources, JSON link |
+| `/category/<slug>` | Server-rendered listing, 30 per page, `?page=` |
+| `/topics` | All topic collections with counts |
+| `/topics/<slug>` | Server-rendered topic listing, 30 per page, `?page=` |
+| `/resources`, `/resources/page/<n>` | All resources, 30 per page |
+| `/sitemap.xml` | Every page URL, generated from the data |
+| `/robots.txt` | Allows all, points at the sitemap |
+
+Slugs are derived from resource names (`1001-fonts`, `dafont`), with a
+`-2`, `-3` suffix when two names collide. Detail pages show only data from
+the repo — no invented About text or FAQs (devresourc.es generates those
+from its own database and AI pipeline, which this repo does not have).
 
 ## API
 
@@ -17,9 +39,12 @@ Base URL is your Worker URL, e.g. `https://dev-resources.<subdomain>.workers.dev
 | Endpoint | What it does |
 | --- | --- |
 | `GET /api` | API index — endpoints and totals |
-| `GET /api/health` | `{ ok, resources, categories }` |
+| `GET /api/health` | `{ ok, resources, categories, topics }` |
 | `GET /api/categories` | All 73 categories, each with its resource `count` |
 | `GET /api/resources` | Searchable, filterable, paginated resources |
+| `GET /api/resources/<slug>` | One resource |
+| `GET /api/topics` | All topics, each with its resource `count` |
+| `GET /api/topics/<slug>` | One topic's resources, paginated |
 | `GET /api/stats` | Totals plus the 10 biggest categories |
 
 `GET /api/resources` query parameters:
@@ -50,7 +75,8 @@ Examples:
 ```bash
 curl "https://dev-resources.<subdomain>.workers.dev/api/resources?q=font&limit=5"
 curl "https://dev-resources.<subdomain>.workers.dev/api/resources?category=ai&page=2"
-curl "https://dev-resources.<subdomain>.workers.dev/api/categories"
+curl "https://dev-resources.<subdomain>.workers.dev/api/resources/1001-fonts"
+curl "https://dev-resources.<subdomain>.workers.dev/api/topics/mcp-servers"
 ```
 
 All API responses allow cross-origin requests (`Access-Control-Allow-Origin: *`)

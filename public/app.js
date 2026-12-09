@@ -95,13 +95,14 @@ const renderResources = (result) => {
     gridEl.innerHTML = result.data
         .map(
             (resource) => `<article class="card">
-                <h2><a href="${escapeHtml(resource.url)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(
+                <h2><a href="/resource/${escapeHtml(resource.slug)}"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(
                     resource.url,
                 )}&sz=32" alt="" loading="lazy" />${escapeHtml(resource.name)}</a></h2>
                 <p>${escapeHtml(resource.description)}</p>
                 <div class="tags">${resource.categories
                     .map((category) => `<span class="tag">${escapeHtml(category)}</span>`)
                     .join('')}</div>
+                <p class="visit"><a href="${escapeHtml(resource.url)}" target="_blank" rel="noopener noreferrer">Visit site &nearr;</a></p>
             </article>`,
         )
         .join('')

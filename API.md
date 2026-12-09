@@ -9,7 +9,10 @@ Worker URL — no GitHub token needed:
 ```bash
 curl "<worker-url>/api/resources?q=font&limit=5"
 curl "<worker-url>/api/resources?category=ai&page=2"
+curl "<worker-url>/api/resources/1001-fonts"
 curl "<worker-url>/api/categories"
+curl "<worker-url>/api/topics"
+curl "<worker-url>/api/topics/mcp-servers"
 ```
 
 Full endpoint list and parameters are in [CLOUDFLARE.md](CLOUDFLARE.md).
