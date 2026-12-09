@@ -1,5 +1,21 @@
 # API
 
+## Live API (Cloudflare Worker)
+
+Deploy this repo as a Cloudflare Worker (see [CLOUDFLARE.md](CLOUDFLARE.md))
+and the same data is served as a searchable website plus a JSON API at your
+Worker URL — no GitHub token needed:
+
+```bash
+curl "<worker-url>/api/resources?q=font&limit=5"
+curl "<worker-url>/api/resources?category=ai&page=2"
+curl "<worker-url>/api/categories"
+```
+
+Full endpoint list and parameters are in [CLOUDFLARE.md](CLOUDFLARE.md).
+
+## Raw data (GitHub)
+
 This repository auto-generates the `/db` folder after each commit to `main`. The folder includes two files:
 
 `categories.json` - A list of all categories

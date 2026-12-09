@@ -7,6 +7,8 @@
         "update-db": "ts-node utils/db/update-db.js",
         "update-readme": "ts-node utils/readme/update-readme.js",
         "dev-order": "node utils/order/resources-extractor.js",
+        "dev:cf": "npx wrangler dev",
+        "deploy:cf": "npx wrangler deploy",
         "prettier:format": "prettier --write \"**/*.{ts,js}\""
     },
     "dependencies": {

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Dev Resources — Searchable directory for developers</title>
+        <meta
+            name="description"
+            content="Search 1,453 free resources for developers — tools, libraries, fonts, icons, AI, hosting and more, across 73 categories."
+        />
+        <link rel="stylesheet" href="/styles.css" />
+        <script src="/app.js" defer></script>
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="wrap">
+                <h1>Dev Resources</h1>
+                <p class="tagline">A collaborative list of resources for developers — now searchable.</p>
+                <p class="stats" id="stats">Loading…</p>
+            </div>
+        </header>
+
+        <main class="wrap">
+            <section class="controls" aria-label="Search and filter">
+                <input
+                    id="search"
+                    type="search"
+                    placeholder="Search resources… e.g. font, ai, hosting"
+                    autocomplete="off"
+                    aria-label="Search resources"
+                />
+                <select id="category" aria-label="Filter by category">
+                    <option value="">All categories</option>
+                </select>
+                <select id="sort" aria-label="Sort order">
+                    <option value="name">Name A–Z</option>
+                    <option value="-name">Name Z–A</option>
+                </select>
+            </section>
+
+            <div class="pills" id="pills" aria-label="Categories"></div>
+
+            <p class="meta" id="meta" aria-live="polite"></p>
+            <div class="grid" id="grid"></div>
+            <p class="empty" id="empty" hidden>No resources match — try a different search or category.</p>
+            <p class="error" id="error" hidden>Could not load resources. Check your connection and try again.</p>
+
+            <nav class="pagination" id="pagination" aria-label="Pages"></nav>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <p>
+                    Data from
+                    <a href="https://github.com/DashingMZA/dev-resources">DashingMZA/dev-resources</a>
+                    · JSON API: <a href="/api">/api</a> · <a href="/api/resources">/api/resources</a> ·
+                    <a href="https://github.com/DashingMZA/dev-resources/blob/main/CLOUDFLARE.md">Deploy docs</a>
+                </p>
+            </div>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,7 @@
+# Cloudflare Worker for dev-resources — see CLOUDFLARE.md.
+# Serves the searchable website from public/ and the JSON API from worker/.
+name = "dev-resources"
+compatibility_date = "2026-12-09"
+main = "worker/index.ts"
+
+assets = { binding = "ASSETS", directory = "./public", run_worker_first = true, not_found_handling = "single-page-application" }
